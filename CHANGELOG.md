@@ -1,5 +1,18 @@
 # MPF-GMC Changelog
 
+## 1.0.1
+*2 December 2026*
+
+### Improvements
+* Godot 4.6 upgrade artifacts on some built-in code
+* Fix scale factor on high score letter entry slide
+* Clean up temporary MPFGMC instance during export
+* Release the BCP poll mutex on idle iterations
+
+### Bug Fixes
+* Show light or coil names in service menu if label property isnt explicitly defined in their configs
+* Fix MPFVariable support for Settings type variables
+
 ## 1.0.0
 *25 April 2026*
 
