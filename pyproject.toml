@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mpf-gmc"
+version = "1.1.0.dev0"
+authors = [
+    { name = "MPF Maintainer" }
+]
+description = "Component engine for the Mission Pinball Framework Godot Media Controller (GMC)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "mpf>=0.81.0,<0.83.0"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+exclude = [
+    "**/.godot/**",
+    "**/.DS_Store",
+    "**/__pycache__/**",
+    ".git/**",
+]
+
+[tool.hatch.build.targets.wheel.sources]
+"." = "mpf_gmc"
