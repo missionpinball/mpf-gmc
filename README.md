@@ -22,7 +22,7 @@ With the Godot MC, pinball creators using MPF can choose Godot as their display 
 * Support for keyboard input bindings to aid in development
 * Exportable binaries to run your project on any hardware platform (no installation required!)
 
-# Installation & Documentation
+## Installation & Documentation
 
 Full installation guides and documentation are available at https://missionpinball.org/gmc/
 
