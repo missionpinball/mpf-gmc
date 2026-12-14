@@ -26,7 +26,22 @@ With the Godot MC, pinball creators using MPF can choose Godot as their display 
 
 Full installation guides and documentation are available at https://missionpinball.org/gmc/
 
-# Contributing
+### Command-Line Interface (CLI) Usage
+
+Install with pip:
+
+```bash
+pip install mpf-gmc
+```
+
+Run `mpf-gmc` from your project's root directory:
+
+* `mpf-gmc`: Runs health checks, version diagnostics, and symlink verification.
+* `mpf-gmc init [PATH]`: Connects the GMC library to your MPF game folder (symlinks by default; pass `-c` to copy or `-f` to overwrite).
+* `mpf-gmc config`: Reads or saves local machine overrides, such as `--godot PATH` (`-g`) to specify your local Godot binary.
+* `mpf-gmc run`: Launches the Godot MPF-GMC runtime (pass `-e` / `--editor` to open the project in the Godot Editor).
+
+## Contributing
 
 User contributions are welcome!
 

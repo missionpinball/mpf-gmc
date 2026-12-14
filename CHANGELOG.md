@@ -1,5 +1,16 @@
 # MPF-GMC Changelog
 
+## 1.1.0
+*TBD 2026*
+
+### New Features
+
+Added pip distribution and small python console scripts
+
+### Breaking changes
+
+Internal signal "player_update" added three new parameters.
+
 ## 1.0.1
 *2 December 2026*
 
