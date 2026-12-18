@@ -378,7 +378,6 @@ func _thread_poll(_userdata=null) -> void:
 					call_deferred("deferred_game_player", message)
 				"reset":
 					self.log.info("Resetting connection with BCP client")
-					_send("reset_complete")
 					# Core MPF events
 					_send("monitor_start?category=core_events")
 					_send("monitor_start?category=service_events")
@@ -392,6 +391,10 @@ func _thread_poll(_userdata=null) -> void:
 					# Custom events
 					for e in self.registered_events + self.auto_signals:
 						_send("register_trigger?event=%s" % e)
+					# Last, because MPF finishes its reset and starts attract on this: the
+					# monitors and triggers must be in place by then, so that the machine
+					# vars (e.g. master_volume) arrive before the first sounds and slides.
+					_send("reset_complete")
 				"service":
 					service.emit.call_deferred(message)
 				"service_mode_entered":
