@@ -41,7 +41,7 @@ static func string_to_obj(message: String, _cmd: String) -> Dictionary:
 	var chunks = message.split("&")
 	for chunk in chunks:
 		# This algorithm looks verbose but it's the fastest. I tested.
-		var pair = chunk.split("=")
+		var pair = chunk.split("=", true, 1)
 		var raw_value: String = pair[1]
 		if ":" in raw_value:
 			var type_hint = raw_value.get_slice(":", 0)

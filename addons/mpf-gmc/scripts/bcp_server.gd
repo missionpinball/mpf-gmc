@@ -321,8 +321,12 @@ func _thread_poll(_userdata=null) -> void:
 			self.log.verbose("Received: %s", message_raw)
 			var message: Dictionary = _bcp_parse.parse(message_raw)
 			# Log any errors
-			if message.has("error"):
-				self.log.error(message.error)
+			if message.get("error"):
+				var err_msg = message.get("message", message.error)
+				if message.has("command"):
+					self.log.error("BCP Error: %s (command: %s)", [err_msg, message.command])
+				else:
+					self.log.error("BCP Error: %s", err_msg)
 
 			# Known signals can be broadcast with arbitrary payloads
 			if message.cmd in auto_signals:
@@ -335,6 +339,8 @@ func _thread_poll(_userdata=null) -> void:
 
 			self.log.debug("%s", message)
 			match message.cmd:
+				"error":
+					pass
 				"ball_end":
 					call_deferred("on_ball_end")
 				"ball_start":
