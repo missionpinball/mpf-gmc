@@ -7,11 +7,18 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
+from . import diagnostics as diagnostics_cmd
 from . import init as init_cmd
 
 
 def resolve_source_addon() -> str:
     """Locates the embedded mpf-gmc addon directory inside the installed wheel or editable repo."""
+    # 1. Local repo / editable checkout: repo root is two levels above mpf_gmc/cli/
+    repo_addon = Path(__file__).resolve().parent.parent.parent / "addons" / "mpf-gmc"
+    if repo_addon.is_dir():
+        return str(repo_addon.resolve())
+
+    # 2. Installed wheel package resources
     try:
         pkg_root = files("mpf_gmc")
         embedded = Path(str(pkg_root.joinpath("addons", "mpf-gmc")))
@@ -19,11 +26,6 @@ def resolve_source_addon() -> str:
             return str(embedded.resolve())
     except ModuleNotFoundError:
         pass
-
-    # Local repo fallback: repo root is two levels above mpf_gmc/cli/
-    repo_addon = Path(__file__).resolve().parent.parent.parent / "addons" / "mpf-gmc"
-    if repo_addon.is_dir():
-        return str(repo_addon)
 
     raise FileNotFoundError(f"Could not locate GMC addon directory in package resources or at: {repo_addon}")
 
@@ -56,7 +58,7 @@ class Command:
         machine_path = None
         if raw_args:
             first_arg = raw_args[0]
-            if not first_arg.startswith("-"):
+            if not first_arg.startswith("-") and first_arg != "help":
                 candidate = Path(first_arg)
                 if candidate.exists() or "/" in first_arg or "\\" in first_arg:
                     machine_path = raw_args.pop(0)
@@ -64,11 +66,16 @@ class Command:
         cls(machine_path=machine_path, args=raw_args)
 
     def __init__(self, machine_path=None, args=None):
+        raw_args = list(args or [])
+        if raw_args and raw_args[0] == "help":
+            raw_args = raw_args[1:] + ["--help"]
+
         self.machine_path = os.path.abspath(machine_path) if machine_path else None
 
         parser = argparse.ArgumentParser(
             prog="mpf-gmc",
             description="Management CLI and component engine for the Mission Pinball Framework - Godot Media Controller (MPF GMC).",
+            epilog="Run 'mpf-gmc' (no arguments) for health check, paths, version info, and symlink integrity.",
             formatter_class=argparse.RawDescriptionHelpFormatter,
         )
         parser.add_argument(
@@ -76,13 +83,12 @@ class Command:
             action="version",
             version=f"%(prog)s {get_cli_version()}",
         )
-        subparsers = parser.add_subparsers(dest="command", metavar="{init}")
+        parser.set_defaults(func=diagnostics_cmd.execute, needs_addon=True)
+        subparsers = parser.add_subparsers(dest="command", metavar="{diagnostics,init}")
+        diagnostics_cmd.register(subparsers)
         init_cmd.register(subparsers)
 
-        parsed_args = parser.parse_args(args)
-        if not parsed_args.command:
-            parser.print_help()
-            return
+        parsed_args = parser.parse_args(raw_args)
 
         source_addon_path = None
         if parsed_args.needs_addon:
