@@ -112,3 +112,22 @@ def initialize_gmc(source_addon_path, target_project_path, force_copy=False, for
         else:
             print("Tip: Check directory permissions or pass '--copy' to copy files instead.", file=sys.stderr)
         sys.exit(1)
+
+def resolve_godot_executable(raw_path: str) -> str:
+    """Resolves a user-supplied Godot binary path, including PATH names and macOS .app bundles."""
+    if not any(sep in raw_path for sep in ("/", "\\")) and not raw_path.startswith("~"):
+        which_path = shutil.which(raw_path)
+        if which_path:
+            return str(Path(which_path).resolve())
+
+    path = Path(raw_path).expanduser().resolve()
+    if sys.platform == "darwin" and path.suffix == ".app" and path.is_dir():
+        macos_dir = path / "Contents" / "MacOS"
+        if macos_dir.is_dir():
+            candidates = sorted(
+                p for p in macos_dir.iterdir()
+                if not p.name.startswith(".") and p.is_file() and os.access(p, os.X_OK)
+            )
+            if candidates:
+                return str(candidates[0])
+    return str(path)

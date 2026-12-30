@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import diagnostics as diagnostics_cmd
 from . import init as init_cmd
-
+from . import run as run_cmd
 
 def resolve_source_addon() -> str:
     """Locates the embedded mpf-gmc addon directory inside the installed wheel or editable repo."""
@@ -84,9 +84,10 @@ class Command:
             version=f"%(prog)s {get_cli_version()}",
         )
         parser.set_defaults(func=diagnostics_cmd.execute, needs_addon=True)
-        subparsers = parser.add_subparsers(dest="command", metavar="{diagnostics,init}")
+        subparsers = parser.add_subparsers(dest="command", metavar="{diagnostics,init,run}")
         diagnostics_cmd.register(subparsers)
         init_cmd.register(subparsers)
+        run_cmd.register(subparsers)
 
         parsed_args = parser.parse_args(raw_args)
 
