@@ -25,14 +25,19 @@ dependencies = [
     "mpf>=0.81.0,<0.83.0"
 ]
 
+[project.entry-points."mpf.command"]
+gmc = "mpf_gmc.cli.__main__:get_command"
+
+[project.scripts]
+mpf-gmc = "mpf_gmc.cli.__main__:Command.from_cli"
+
 [tool.hatch.build.targets.wheel]
-packages = ["."]
+packages = ["mpf_gmc"]
 exclude = [
     "**/.godot/**",
     "**/.DS_Store",
     "**/__pycache__/**",
-    ".git/**",
 ]
 
-[tool.hatch.build.targets.wheel.sources]
-"." = "mpf_gmc"
+[tool.hatch.build.targets.wheel.force-include]
+"addons" = "mpf_gmc/addons"
