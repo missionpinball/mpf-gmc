@@ -58,7 +58,7 @@ class Command:
         machine_path = None
         if raw_args:
             first_arg = raw_args[0]
-            if not first_arg.startswith("-") and first_arg != "help":
+            if not first_arg.startswith("-") and first_arg not in {"diagnostics", "init", "run", "config", "help"}:
                 candidate = Path(first_arg)
                 if candidate.exists() or "/" in first_arg or "\\" in first_arg:
                     machine_path = raw_args.pop(0)
