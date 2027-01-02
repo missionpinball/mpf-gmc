@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mpf-gmc"
-version = "1.1.0.dev0"
+version = "1.1.0.dev1"
 authors = [
     { name = "MPF Maintainer" }
 ]
